@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>ServiceNow Ticket Alert</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      width: 320px;
+      margin: 0;
+      padding: 16px;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 18px;
+    }
+
+    label {
+      display: block;
+      margin-top: 12px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      box-sizing: border-box;
+      margin-top: 6px;
+      padding: 8px;
+      font-size: 14px;
+    }
+
+    .row {
+      margin-top: 12px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    button {
+      flex: 1;
+      padding: 10px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    #status {
+      margin-top: 12px;
+      font-size: 12px;
+      color: #0b57d0;
+      min-height: 18px;
+    }
+
+    .note {
+      margin-top: 12px;
+      font-size: 12px;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+  <h2>ServiceNow Alert</h2>
+
+  <label for="targetText">Name or text to watch</label>
+  <input id="targetText" type="text" placeholder="Example: Jane Doe">
+
+  <div class="row">
+    <label>
+      <input id="exactMatch" type="checkbox">
+      Exact phrase match
+    </label>
+  </div>
+
+  <div class="row">
+    <label>
+      <input id="soundEnabled" type="checkbox" checked>
+      Play sound
+    </label>
+  </div>
+
+  <div class="buttons">
+    <button id="saveBtn">Save</button>
+    <button id="testBtn">Test alert</button>
+  </div>
+
+  <div id="status"></div>
+
+  <div class="note">
+    Keep your ServiceNow ticket page open in a tab.
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "ServiceNow Ticket Alert",
+  "version": "1.0.0",
+  "description": "Alerts when a matching ticket name appears on an open ServiceNow page.",
+  "permissions": [
+    "storage",
+    "notifications",
+    "offscreen"
+  ],
+  "host_permissions": [
+    "https://deloitteus.service-now.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "ServiceNow Ticket Alert",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://deloitteus.service-now.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icon128.png",
+    "48": "icon128.png",
+    "128": "icon128.png"
+  }
+}

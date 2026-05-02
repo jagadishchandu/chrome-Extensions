@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Outlook Sender Alert</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      width: 460px;
+      margin: 0;
+      padding: 12px;
+      color: #222;
+    }
+
+    h1 {
+      font-size: 18px;
+      margin: 0 0 10px;
+    }
+
+    .section {
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+
+    .label {
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    textarea {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 8px;
+      font-size: 13px;
+      border: 1px solid #bbb;
+      border-radius: 6px;
+    }
+
+    textarea {
+      min-height: 72px;
+      resize: vertical;
+    }
+
+    .row {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .row > div {
+      flex: 1;
+    }
+
+    button {
+      padding: 8px 10px;
+      font-size: 13px;
+      border: 1px solid #999;
+      background: #f7f7f7;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    button.primary {
+      background: #0b57d0;
+      color: white;
+      border-color: #0b57d0;
+    }
+
+    button.danger {
+      background: #d93025;
+      color: white;
+      border-color: #d93025;
+    }
+
+    .meta {
+      font-size: 12px;
+      color: #555;
+      margin-top: 6px;
+      word-break: break-all;
+    }
+
+    .status {
+      font-size: 12px;
+      margin-top: 6px;
+    }
+
+    .ok {
+      color: #137333;
+    }
+
+    .warn {
+      color: #b06000;
+    }
+
+    .error {
+      color: #d93025;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .list {
+      max-height: 320px;
+      overflow: auto;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+    }
+
+    .item {
+      padding: 8px;
+      border-bottom: 1px solid #eee;
+    }
+
+    .item:last-child {
+      border-bottom: none;
+    }
+
+    .topline {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    .grow {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .sender {
+      font-size: 12px;
+      color: #0b57d0;
+      word-break: break-word;
+    }
+
+    .subject {
+      font-size: 13px;
+      font-weight: 700;
+      margin-top: 3px;
+      word-break: break-word;
+    }
+
+    .time {
+      font-size: 11px;
+      color: #666;
+      margin-top: 3px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .empty {
+      padding: 14px;
+      font-size: 13px;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+  <h1>Outlook Sender Alert</h1>
+
+  <div class="section">
+    <div class="label">Redirect URI</div>
+    <input id="redirectUri" type="text" readonly>
+    <div class="meta">Register this exact value in Entra as a SPA redirect URI.</div>
+
+    <div class="row">
+      <div>
+        <label class="label">Client ID</label>
+        <input id="clientId" type="text" placeholder="Azure / Entra App Client ID">
+      </div>
+      <div>
+        <label class="label">Tenant</label>
+        <input id="tenant" type="text" value="common" placeholder="common">
+      </div>
+    </div>
+
+    <div class="row">
+      <div>
+        <label class="label">Poll interval (minutes)</label>
+        <input id="pollMinutes" type="number" min="1" max="15" value="1">
+      </div>
+    </div>
+
+    <label class="label" style="margin-top:8px;">Sender allowlist</label>
+    <textarea id="senderListText" placeholder="one@company.com&#10;two@company.com"></textarea>
+
+    <div class="toolbar">
+      <button id="saveBtn" class="primary">Save settings</button>
+      <button id="loginBtn">Login</button>
+      <button id="logoutBtn">Logout</button>
+      <button id="refreshBtn">Refresh now</button>
+    </div>
+
+    <div id="status" class="status"></div>
+    <div id="accountInfo" class="meta"></div>
+    <div id="lastChecked" class="meta"></div>
+    <div id="lastError" class="meta error"></div>
+  </div>
+
+  <div class="section">
+    <div class="toolbar">
+      <label style="font-size:12px;">
+        <input id="selectAll" type="checkbox"> Select all
+      </label>
+      <button id="openSelectedBtn">View selected</button>
+      <button id="deleteSelectedBtn" class="danger">Delete selected</button>
+    </div>
+
+    <div id="list" class="list"></div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
